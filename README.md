@@ -1,6 +1,6 @@
 # Mimic
 
-Adds fake mimic chest which can spawn randomly in dungeons Drops wood, diamonds and gold. Can get back to fake form when nobody is near.
+Adds fake mimic chest which can spawn randomly in dungeons. Drops wood, diamonds and gold. Can get back to fake form when nobody is near.
 **Requires Luanti 5.17.0+**
 
 ## API
