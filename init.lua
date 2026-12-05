@@ -1,5 +1,6 @@
 mimic = {}
 
+local S = minetest.get_translator(core.get_current_modname())
 local gravity = tonumber(core.settings:get("movement_gravity")) or 9.81
 
 local function play(self, name)
@@ -189,7 +190,7 @@ mimic.register_mimic("mimic:chest", {
     }
 })
 
-mobs:register_egg("mimic:chest", "Mimic", "mimic_chest_spawn.png", 0)
+mobs:register_egg("mimic:chest", S("Mimic"), "mimic_chest_spawn.png", 0)
 
 mobs:spawn({
     name = "mimic:chest",
