@@ -45,15 +45,18 @@ mimic.register_mimic("mimic:furnace", {
 
 ## License
 
+### SkyBuilder1717:
+
+- `mimic_blank.png` **(CC0)**
+- `mimic_chest_spawn.png` **(CC BY-SA 3.0)**
+- `init.lua` **(MIT)**
+
 ### BlockMen (CC BY-SA 3.0):
 
 - `default_chest_top.png`
 - `default_chest_side.png`
 - `default_chest_front.png`
 
-*(Textures used in `mimic_chest_spawn.png`)*
+*(Original textures used in `mimic_chest_spawn.png`)*
 
-### SkyBuilder1717:
-
-- `mimic_blank.png` **(CC0)**
-- `init.lua` **(MIT)**
+Source: https://github.com/luanti-org/minetest_game
