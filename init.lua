@@ -67,6 +67,7 @@ local function snap_to_grid(self)
     local obj = self.object
     local pos = obj:get_pos()
     local v = obj:get_velocity()
+    if not v then return false end
 
     if math.abs(v.y) > 0.1 then return false end
 
@@ -83,9 +84,6 @@ local function snap_to_grid(self)
 end
 
 mimic.register_mimic = function(name, def)
-    if not def.textures then
-        def.textures = {}
-    end
     mobs:register_mob(name, {
         type = "monster",
         attack_type = "dogfight",
@@ -113,17 +111,24 @@ mimic.register_mimic = function(name, def)
         mesh = "mimic_" .. (string.find(name, "chest") and "chest" or "default") .. ".gltf",
         textures = {
             {
-                "mimic_blank.png^[combine:64x32:16,0=" .. (def.textures.top or "default_chest_top.png") ..
-                ":0,16=" .. (def.textures.side or "default_chest_side.png") ..
-                ":16,16=" .. (def.textures.front or "default_chest_front.png")
+                "mimic_blank.png^[combine:64x32:16,0=" .. (def.textures and def.textures.top or "default_chest_top.png") ..
+                ":0,16=" .. (def.textures and def.textures.side or "default_chest_side.png") ..
+                ":16,16=" .. (def.textures and def.textures.front or "default_chest_front.png")
             }
         },
         drops = def.drops or {},
         on_spawn = function(self)
             set_state(self, "idle")
-            self._snapped = snap_to_grid(self)
+            freeze(self)
+            for i = 0, 2 do
+                core.after(i, function()
+                    self._snapped = snap_to_grid(self)
+                end)
+            end
         end,
         do_custom = function(self, dtime)
+            self.object:set_properties({infotext = core.registered_nodes["default:chest"].description})
+
             if not self.mimic_state then
                 set_state(self, "idle")
             end
@@ -182,22 +187,29 @@ mimic.register_mimic = function(name, def)
     })
 end
 
-mimic.register_mimic("mimic:chest", {
-    drops = {
-        {name = "default:wood", chance = 1, min = 2, max = 4},
-        {name = "default:gold_ingot", chance = 4, min = 1, max = 4},
-        {name = "default:diamond", chance = 6, min = 1, max = 2}
-    }
-})
+core.register_on_mods_loaded(function()
+    mimic.register_mimic("mimic:chest", {
+        textures = { -- pipeworks changes the chest textures, so we need to get the original ones from the registered node
+            top = "(" .. core.registered_nodes["default:chest"].tiles[1] .. ")",
+            side = "(" .. core.registered_nodes["default:chest"].tiles[4] .. ")",
+            front = "(" .. core.registered_nodes["default:chest"].tiles[6] .. ")"
+        },
+        drops = {
+            {name = "default:wood", chance = 1, min = 2, max = 4},
+            {name = "default:gold_ingot", chance = 4, min = 1, max = 4},
+            {name = "default:diamond", chance = 6, min = 1, max = 2}
+        }
+    })
 
-mobs:register_egg("mimic:chest", S("Mimic"), "mimic_chest_spawn.png", 0)
+    mobs:register_egg("mimic:chest", S("Mimic"), "mimic_chest_spawn.png", 0)
 
-mobs:spawn({
-    name = "mimic:chest",
-    nodes = {"default:stone"},
-    neighbors = {"air"},
-    max_light = 7,
-    chance = 15000,
-    active_object_count = 1,
-    max_height = -20,
-})
+    mobs:spawn({
+        name = "mimic:chest",
+        nodes = {"default:cobble", "default:mossycobble", "default:stonebrick", "default:desert_stonebrick"},
+        neighbors = {"air"},
+        max_light = 7,
+        chance = 500,
+        active_object_count = 1,
+        max_height = -20,
+    })
+end)
