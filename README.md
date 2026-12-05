@@ -57,6 +57,6 @@ mimic.register_mimic("mimic:furnace", {
 - `default_chest_side.png`
 - `default_chest_front.png`
 
-*(Original textures used in `mimic_chest_spawn.png`)*
+*(Original textures used in `mimic_chest_spawn.png` and embed `mimic_*.bbmodel`)*
 
 Source: https://github.com/luanti-org/minetest_game
