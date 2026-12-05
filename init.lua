@@ -5,6 +5,14 @@ local gravity = tonumber(core.settings:get("movement_gravity")) or 9.81
 
 local function play(self, name)
     if self._anim == name then return end
+
+    local p = self.object:get_pos()
+    if name == "start" then
+        core.sound_play("default_chest_open", {gain = 0.3, pos = p, max_hear_distance = 10}, true)
+    elseif name == "revert" then
+        core.sound_play("default_chest_close", {gain = 0.3, pos = p, max_hear_distance = 10}, true)
+    end
+
     self._anim = name
     local obj = self.object
     obj:stop_animation()
@@ -106,6 +114,11 @@ mimic.register_mimic = function(name, def)
         sounds = {},
         collisionbox = {-0.5, 0, -0.5, 0.5, 1, 0.5},
         selectionbox = {-0.5, 0, -0.5, 0.5, 1, 0.5},
+        sounds = {
+            jump = {name = "default_wood_footstep", gain = 0.15},
+            damage = {name = "default_dig_choppy", gain = 0.4},
+            death = {name = "default_wood_footstep", gain = 1.0}
+        },
         visual = "mesh",
         visual_size = {x = 10, y = 10, z = 10},
         mesh = "mimic_" .. (string.find(name, "chest") and "chest" or "default") .. ".gltf",
