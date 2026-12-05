@@ -52,6 +52,7 @@ mimic.register_mimic("mimic:furnace", {
 
 *(Textures used in `mimic_chest_spawn.png`)*
 
-### SkyBuilder1717 (CC0):
+### SkyBuilder1717:
 
-- `mimic_blank.png`
+- `mimic_blank.png` **(CC0)**
+- `init.lua` **(MIT)**
