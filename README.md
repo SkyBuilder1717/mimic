@@ -1,6 +1,6 @@
 # Mimic
 
-Adds fake mimic chest which can spawn randomly to replace your chest
+Adds fake mimic chest which can spawn randomly in caves
 
 ## API
 
